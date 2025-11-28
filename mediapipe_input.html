@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <title>MediaPipe</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <!-- <link rel='stylesheet' type='text/css' media='screen' href='main.css'> -->
+</head>
+
+<link href="css/mp-style.css" rel="stylesheet" type="text/css" />
+
+<body>
+    <article class="contents">
+        <h1>Get User Media for OBS</h1>
+        <h4>Choose the media (Video, Audio, Midi or Gamepad) to send to the OBS Browser</h4>
+        
+        <section>
+            <div id="srvr">
+                <h3>Connect to the OBS WebSocket Server</h3>
+                <form class="form-grid">
+                    <p></p><input class="form-button" type="button" id="WSconnectButton" value="Connect" />
+                </form>
+            </div>
+        </section>
+
+        <section>
+                <div>
+                    <h3>Choose an Audio and/or Video Source</h3>
+                    <p>
+                        <input type="checkbox" id="videoButton">
+                        <label for="videoButton">Desktop Window (Video)</label>
+                        <br>
+                        <input type="checkbox" id="audioButton">
+                        <label for="audioButton">Microphone (Choose Microphone in Chrome Settings:
+                            chrome://settings/content/microphone)</label><br>
+                        <input class="form-button" type="button" id="captureSource" value="Check Audio/Video" />
+                        <br>
+                        <video id="videoStream" hidden></video>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+			<div id="audio">
+                <div id="audio-fft-analysis">
+                    <h3>Audio Frequency Analysis</h3>
+                    <div id='fft'></div>
+                    <label for="FPS">Enter Frames Per Second:</label>
+                    <input type="text" id="FPS" name="FPS" value="1" /><br />            
+                </div>
+            </div>
+		</section>
+
+        <section>
+            <div>
+                <h3>MediaPipe Pose Detection</h3>
+                <div id="mp-pose-detect" style="display:inline;">
+                    <input type="button" class="form-button" id="startPoseDetectButton" value="Start Pose Detection"/>
+                    <div id="poseLandmarksCanvas"></div>
+                </div>
+            </div>
+
+            <div>
+                <h3>MediaPipe Hand Landmark</h3>
+                <div id="mp-hand-detect" style="display:inline;">
+                    <input type="button" class="form-button" id="startHandLandmarks" value="Start Hand Detection" />
+                    <div id="handLandmarks"></div>
+                </div>
+            </div>
+
+            <div>
+                <h3>MediaPipe Face Landmark Dectection</h3>
+                <div id="mp-face-detect" style="display:inline;">
+                    <input type="button" class="form-button" id="startFaceLandmarks" value="Start Face Detection" />
+                    <div id="faceLandmarks"></div>
+                </div>
+            </div>
+        </section>
+    </article>
+
+    <script src="lib/obs-ws.js"></script>
+    <script src="obs_webSocket_details/websocketDetails.js"></script>
+    <script src="lib/obsWssConnectionManager.js"></script>
+
+    <script>
+        window.addEventListener("load", (event) => {
+            console.log("page is fully loaded");
+        })
+        
+        obsWss.on("Identified", async (data) => {
+            console.log("OBS WebSocket successfully identified", data);
+    
+            document.getElementById("WSconnectButton").style.background = "#00ff00";
+    
+        });
+    </script>
+
+    <script src='mediapipe_js/getLocalAV.js'></script>
+    <script src="mediapipe_js/audioInput-renderer.js"></script>
+    <script src="mediapipe_js/loadScripts.js"></script>
+    </body>
+</html>
+
